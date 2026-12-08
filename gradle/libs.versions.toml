@@ -16,7 +16,7 @@ dependency-analysis = "3.20.4"
 develocity = "4.6.1"
 gradle-toolchain = "1.0.0"
 publish = "0.37.0"
-dokka = "2.3.0"
+dokka = "2.3.1"
 
 clikt = "5.2.1"
 ktlint = "1.8.0"
