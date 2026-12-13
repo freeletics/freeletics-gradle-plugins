@@ -88,7 +88,23 @@ public abstract class FreeleticsBasePlugin : Plugin<Project> {
                     freeCompilerArgs.add("-Xwarning-level=OVERRIDE_DEPRECATION:disabled")
                 }
 
-                if (version >= KotlinVersion.KOTLIN_2_4 &&
+                if (version >= KotlinVersion.KOTLIN_2_5 &&
+                    booleanProperty(
+                        "fgp.kotlin.compiler.optInFeaturePreviews.2_5",
+                        false,
+                    ).get()
+                ) {
+                    // Enable 2.5.0 feature previews
+                    freeCompilerArgs.addAll(
+                        // https://kotlinlang.org/docs/whatsnew25.html#companion-extensions-and-blocks
+                        "-Xcompanion-blocks-and-extensions",
+                        // https://kotlinlang.org/docs/whatsnew25.html#full-value-classes
+                        "-Xfull-value-classes",
+                        // https://kotlinlang.org/docs/whatsnew25.html#improved-checks-for-equality-comparisons-on-structural-classes
+                        "-Xstrict-equality-for-structural-classes",
+                    )
+                }
+                if (version >= KotlinVersion.KOTLIN_2_4 && version < KotlinVersion.KOTLIN_2_5 &&
                     booleanProperty(
                         "fgp.kotlin.compiler.optInFeaturePreviews.2_4",
                         false,
@@ -99,13 +115,18 @@ public abstract class FreeleticsBasePlugin : Plugin<Project> {
                         // Bracket syntax for collections initialization
                         // https://kotlinlang.org/docs/whatsnew24.html#support-for-collection-literals
                         "-Xcollection-literals",
-                        // Improved unused returned result checks
-                        // https://kotlinlang.org/docs/whatsnew24.html#improved-unused-result-checks-for-higher-order-functions
-                        "-Xallow-returns-result-of",
-                        // Enable const intrinsics
-                        // https://kotlinlang.org/docs/whatsnew24.html#improved-compile-time-constants
-                        "-Xintrinsic-const-evaluation",
                     )
+                    
+                    if (version < KotlinVersion.KOTLIN_2_5) {
+                       freeCompilerArgs.addAll(
+                            // Improved unused returned result checks
+                            // https://kotlinlang.org/docs/whatsnew24.html#improved-unused-result-checks-for-higher-order-functions
+                            "-Xallow-returns-result-of",
+                            // Enable const intrinsics
+                            // https://kotlinlang.org/docs/whatsnew24.html#improved-compile-time-constants
+                            "-Xintrinsic-const-evaluation",
+                        ) 
+                    }
                 }
                 if (version >= KotlinVersion.KOTLIN_2_2 && version < KotlinVersion.KOTLIN_2_4 &&
                     booleanProperty(
