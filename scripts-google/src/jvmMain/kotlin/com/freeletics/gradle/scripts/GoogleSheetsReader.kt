@@ -8,14 +8,16 @@ import com.google.auth.http.HttpCredentialsAdapter
 import com.google.auth.oauth2.GoogleCredentials
 import java.io.ByteArrayInputStream
 
-public class GoogleSheetsReader(applicationName: String, jsonKey: String) {
-    private val credentials = GoogleCredentials.fromStream(ByteArrayInputStream(jsonKey.toByteArray()))
-        .createScoped(listOf(SPREADSHEETS_READONLY))
+public class GoogleSheetsReader(applicationName: String, credentials: GoogleCredentials) {
+    public constructor(
+        applicationName: String,
+        jsonKey: String,
+    ) : this(applicationName, GoogleCredentials.fromStream(ByteArrayInputStream(jsonKey.toByteArray())))
 
     private val sheets = Sheets.Builder(
         NetHttpTransport(),
         GsonFactory.getDefaultInstance(),
-        HttpCredentialsAdapter(credentials),
+        HttpCredentialsAdapter(credentials.createScoped(listOf(SPREADSHEETS_READONLY))),
     ).setApplicationName(applicationName).build()
 
     public fun read(spreadsheetId: String, range: String): List<List<Any>> {

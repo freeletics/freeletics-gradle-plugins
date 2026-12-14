@@ -21,6 +21,7 @@ public final class com/freeletics/gradle/scripts/GooglePlayEdit$Companion {
 }
 
 public final class com/freeletics/gradle/scripts/GooglePlayPublisher {
+	public fun <init> (Lcom/google/auth/oauth2/GoogleCredentials;Ljava/lang/String;Ljava/lang/String;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun downloadApkTo (Ljava/io/File;I)V
 	public final fun edit (Lkotlin/jvm/functions/Function1;)V
@@ -63,6 +64,7 @@ public final class com/freeletics/gradle/scripts/GooglePlayReleaseVersion$WithRo
 }
 
 public final class com/freeletics/gradle/scripts/GoogleSheetsReader {
+	public fun <init> (Ljava/lang/String;Lcom/google/auth/oauth2/GoogleCredentials;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun read (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
 }

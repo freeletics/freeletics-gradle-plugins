@@ -11,18 +11,21 @@ import java.io.File
 import kotlin.time.Duration.Companion.minutes
 
 public class GooglePlayPublisher(
-    jsonKey: String,
+    credentials: GoogleCredentials,
     application: String,
     private val appId: String,
 ) {
-    private val credentials = GoogleCredentials.fromStream(ByteArrayInputStream(jsonKey.toByteArray()))
-        .createScoped(listOf(ANDROIDPUBLISHER))
+    public constructor(
+        jsonKey: String,
+        application: String,
+        appId: String,
+    ) : this(GoogleCredentials.fromStream(ByteArrayInputStream(jsonKey.toByteArray())), application, appId)
 
     private val androidPublisher = AndroidPublisher.Builder(
         NetHttpTransport(),
         GsonFactory.getDefaultInstance(),
         // long timeout because uploading an aab can take a while
-        TimeoutHttpCredentialsAdapter(credentials, timeout = 3.minutes),
+        TimeoutHttpCredentialsAdapter(credentials.createScoped(listOf(ANDROIDPUBLISHER)), timeout = 3.minutes),
     ).setApplicationName(application).build()
 
     public fun edit(block: GooglePlayEdit.() -> Boolean) {
